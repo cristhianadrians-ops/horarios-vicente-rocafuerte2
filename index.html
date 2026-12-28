@@ -3,254 +3,381 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Horarios | Unidad Educativa Vicente Rocafuerte</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <title>Horarios | U.E. Vicente Rocafuerte</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
   <style>
     :root {
-      --primary: #0b3d5c;
-      --primary-light: #1a5f8a;
-      --accent: #c9a227;
-      --bg: #f0f4f8;
-      --card: #ffffff;
-      --text: #1e293b;
-      --muted: #64748b;
-      --border: #64748b;
-      --border-light: #94a3b8;
-      --shadow: 0 10px 40px -12px rgba(11, 61, 92, 0.18);
-      --radius: 16px;
+      --azul: #0b3d5c;
+      --azul-2: #165b84;
+      --oro: #c9a227;
+      --fondo: #eef3f8;
+      --blanco: #ffffff;
+      --texto: #1e293b;
+      --gris: #64748b;
+      --borde: #cbd5e1;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: 'Inter', system-ui, sans-serif;
-      background: linear-gradient(160deg, #e8eef5 0%, #f8fafc 50%, #eef2f7 100%);
-      color: var(--text);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--fondo);
+      color: var(--texto);
       min-height: 100vh;
-      line-height: 1.5;
     }
-    .header {
-      background: linear-gradient(135deg, var(--primary) 0%, #0e4d73 50%, var(--primary-light) 100%);
-      color: white;
-      padding: 1.5rem 1.5rem 2.2rem;
+    header {
+      background: linear-gradient(135deg, var(--azul), var(--azul-2));
+      color: var(--blanco);
+      padding: 24px 16px 48px;
       text-align: center;
-      position: relative;
-      overflow: hidden;
     }
-    .header::before {
-      content: '';
-      position: absolute;
-      top: -40%; left: -15%;
-      width: 55%; height: 180%;
-      background: radial-gradient(circle, rgba(201,162,39,0.12) 0%, transparent 70%);
-      pointer-events: none;
-    }
-    .header-content {
-      position: relative; z-index: 1;
-      max-width: 1100px; margin: 0 auto;
-      display: flex; flex-direction: column; align-items: center; gap: 0.55rem;
-    }
-    .logo-main {
-      width: 92px; height: 92px;
+    .logo {
+      width: 72px;
+      height: 72px;
       border-radius: 50%;
-      background: white;
-      padding: 4px;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.28);
+      background: var(--blanco);
       object-fit: contain;
+      padding: 4px;
+      margin-bottom: 10px;
     }
-    .header h1 {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: clamp(1.4rem, 3.5vw, 2.1rem);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin-top: 0.25rem;
-    }
-    .header .subtitle { opacity: 0.9; font-size: 0.9rem; }
-    .header .motto { font-size: 0.78rem; opacity: 0.75; font-style: italic; }
+    header h1 { font-size: clamp(1.4rem, 3vw, 2rem); }
+    header p { opacity: 0.9; font-size: 0.92rem; margin-top: 4px; }
 
-    .nav-wrap {
-      max-width: 1100px;
-      margin: -1.3rem auto 0;
-      padding: 0 1.25rem;
-      position: relative;
-      z-index: 10;
+    .wrap {
+      max-width: 1120px;
+      margin: -26px auto 40px;
+      padding: 0 14px;
     }
-    .tabs {
-      display: flex;
-      background: var(--card);
+    .barra {
+      background: var(--blanco);
       border-radius: 14px;
-      box-shadow: var(--shadow);
-      overflow: hidden;
-      border: 1px solid #e2e8f0;
-    }
-    .tab {
-      flex: 1;
-      padding: 0.95rem 1.2rem;
-      text-align: center;
-      font-weight: 600;
-      font-size: 0.92rem;
-      cursor: pointer;
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      transition: all 0.25s ease;
+      padding: 10px;
+      box-shadow: 0 8px 24px rgba(11, 61, 92, 0.12);
       display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
       align-items: center;
-      justify-content: center;
-      gap: 0.45rem;
+      justify-content: space-between;
+      margin-bottom: 18px;
     }
-    .tab:hover { background: #f8fafc; color: var(--primary); }
-    .tab.active {
-      background: linear-gradient(135deg, var(--primary), var(--primary-light));
-      color: white;
+    .tabs { display: flex; gap: 8px; }
+    .tab {
+      border: 0;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      background: #f1f5f9;
+      color: var(--azul);
     }
-    .tab svg { width: 17px; height: 17px; }
-
-    .container {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 1.8rem 1.25rem 3.5rem;
-    }
-    .section { display: none; animation: fadeIn 0.3s ease; }
-    .section.active { display: block; }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
+    .tab.activa { background: var(--azul); color: var(--blanco); }
+    .buscador {
+      flex: 1 1 220px;
+      max-width: 320px;
+      padding: 10px 14px;
+      border: 1px solid var(--borde);
+      border-radius: 10px;
+      font-size: 0.92rem;
     }
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
-      gap: 1rem;
-      margin-bottom: 1.8rem;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 12px;
     }
-    .card {
-      background: var(--card);
-      border-radius: var(--radius);
-      padding: 1.25rem 1.1rem;
+    .tarjeta {
+      background: var(--blanco);
+      border: 1px solid #e2e8f0;
+      border-top: 5px solid var(--color, var(--azul));
+      border-radius: 12px;
+      padding: 16px 12px;
       text-align: center;
       cursor: pointer;
-      border: 2px solid transparent;
-      box-shadow: 0 4px 18px -6px rgba(0,0,0,0.08);
-      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-      position: relative;
-      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      transition: transform 0.15s ease;
     }
-    .card::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 5px;
-      background: var(--card-color, var(--primary));
-    }
-    .card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 14px 36px -10px rgba(0,0,0,0.14);
-      border-color: var(--card-color, var(--primary));
-    }
-    .card .icon {
-      width: 46px; height: 46px;
-      border-radius: 12px;
-      display: flex; align-items: center; justify-content: center;
-      margin: 0 auto 0.75rem;
-      font-size: 1.3rem;
-      background: color-mix(in srgb, var(--card-color, var(--primary)) 14%, white);
-      color: var(--card-color, var(--primary));
-    }
-    .card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.2rem; }
-    .card p { font-size: 0.78rem; color: var(--muted); }
+    .tarjeta:hover { transform: translateY(-2px); }
+    .tarjeta strong { display: block; font-size: 1rem; color: var(--azul); }
+    .tarjeta span { font-size: 0.8rem; color: var(--gris); }
 
-    .schedule-view {
+    .vista {
       display: none;
-      background: var(--card);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
+      background: var(--blanco);
+      border-radius: 14px;
       overflow: hidden;
-      border: 1px solid #e2e8f0;
+      box-shadow: 0 10px 28px rgba(11, 61, 92, 0.14);
     }
-    .schedule-view.visible { display: block; }
-
-    .schedule-header {
-      background: linear-gradient(135deg, var(--primary), var(--primary-light));
-      color: white;
-      padding: 1.1rem 1.4rem;
+    .vista.visible { display: block; }
+    .vista-head {
+      background: var(--azul);
+      color: var(--blanco);
+      padding: 14px 18px;
       display: flex;
       flex-wrap: wrap;
+      gap: 10px;
       align-items: center;
       justify-content: space-between;
-      gap: 0.8rem;
     }
-    .schedule-header-left {
-      display: flex;
-      align-items: center;
-      gap: 0.85rem;
-    }
-    .schedule-header .logo-small {
-      width: 48px; height: 48px;
-      border-radius: 50%;
-      background: white;
-      padding: 3px;
-      object-fit: contain;
-      flex-shrink: 0;
-    }
-    .schedule-header h2 {
-      font-size: 1.15rem;
-      font-weight: 700;
-      display: flex;
-      flex-direction: column;
-      gap: 0.15rem;
-    }
-    .schedule-header .badge {
-      background: rgba(255,255,255,0.18);
-      padding: 0.18rem 0.6rem;
-      border-radius: 999px;
-      font-size: 0.7rem;
-      font-weight: 500;
-      display: inline-block;
-      width: fit-content;
-    }
-    .header-actions { display: flex; gap: 0.55rem; flex-wrap: wrap; }
+    .acciones { display: flex; flex-wrap: wrap; gap: 8px; }
     .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      padding: 0.48rem 0.95rem;
-      border-radius: 10px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      border: none;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-    .btn-back {
-      background: rgba(255,255,255,0.15);
-      color: white;
-      border: 1px solid rgba(255,255,255,0.25);
-    }
-    .btn-back:hover { background: rgba(255,255,255,0.28); }
-    .btn-print {
-      background: rgba(255,255,255,0.92);
-      color: var(--primary);
-    }
-    .btn-print:hover { background: #ffffff; }
-    .btn-download { background: var(--accent); color: #1a1a1a; }
-    .btn-download:hover { background: #d4ae35; transform: scale(1.03); }
-
-    .schedule-body { padding: 1.1rem 1.2rem 0.5rem; overflow-x: auto; }
-
-    table.horario {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 640px;
-      font-size: 0.8rem;
-      border: 2.5px solid var(--primary);
-    }
-    table.horario th {
-      background: #dbe7f3;
-      color: var(--primary);
+      border: 0;
+      border-radius: 8px;
+      padding: 8px 12px;
       font-weight: 700;
-      padding: 0.72rem 0.5rem;
-      text-align: center;
-      border: 1.5px solid var(--border);
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+    .btn-sec { background: rgba(255,255,255,0.18); color: #fff; }
+    .btn-pri { background: var(--oro); color: #111827; }
+
+    .tabla-wrap { padding: 14px; overflow-x: auto; }
+    table {
+      width: 100%;
+      min-width: 680px;
+      border-collapse: collapse;
       font-size: 0.82rem;
+    }
+    th, td {
+      border: 1px solid var(--borde);
+      padding: 7px 6px;
+      text-align: center;
+      vertical-align: middle;
+    }
+    th { background: #dbeafe; color: var(--azul); }
+    .hora { font-weight: 700; background: #f8fafc; white-space: nowrap; }
+    .bloque {
+      border-radius: 7px;
+      padding: 6px;
+      color: #fff;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+    .bloque small { display: block; font-weight: 400; opacity: 0.92; margin-top: 2px; }
+    .libre { color: #94a3b8; }
+
+    .pie {
+      padding: 12px 18px 18px;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: var(--gris);
+    }
+
+    @media print {
+      header, .barra, .grid, .acciones { display: none !important; }
+      body, .wrap { margin: 0; padding: 0; background: #fff; }
+      .vista.visible { box-shadow: none; }
+      .bloque, th, .hora { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="logo.png" alt="Logo" class="logo" onerror="this.style.display='none'" />
+    <h1>Horario de Clases</h1>
+    <p>Unidad Educativa Vicente Rocafuerte · AMIE 09H03844 · El Empalme, Ecuador</p>
+  </header>
+
+  <div class="wrap">
+    <div class="barra">
+      <div class="tabs">
+        <button id="tab-cursos" class="tab activa" type="button">Por Curso</button>
+        <button id="tab-docentes" class="tab" type="button">Por Docente</button>
+      </div>
+      <input id="buscador" class="buscador" type="search" placeholder="Buscar curso o docente..." />
+    </div>
+
+    <div id="grid" class="grid"></div>
+
+    <section id="vista" class="vista">
+      <div class="vista-head">
+        <h2 id="titulo-vista">Horario</h2>
+        <div class="acciones">
+          <button id="btn-volver" class="btn btn-sec" type="button">← Volver</button>
+          <button id="btn-imprimir" class="btn btn-sec" type="button">Imprimir / PDF</button>
+          <button id="btn-png" class="btn btn-pri" type="button">Descargar PNG</button>
+        </div>
+      </div>
+      <div id="tabla-wrap" class="tabla-wrap"></div>
+      <div class="pie">
+        <span>“Educando para la vida”</span>
+        <span>Elaborado por <strong>Econ. Adrián Silva</strong></span>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const DIAS = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes'];
+    const HORAS = [
+      '07:00 – 07:40', '07:40 – 08:20', '08:20 – 09:00',
+      '09:00 – 09:40', '09:40 – 10:20', '10:20 – 11:00',
+      '11:00 – 11:40', '11:40 – 12:20', '12:20 – 13:00'
+    ];
+    const CURSOS = [
+      { id: '8A', nombre: '8vo EGB "A"', nivel: 'Básica Superior', color: '#0b3d5c' },
+      { id: '8B', nombre: '8vo EGB "B"', nivel: 'Básica Superior', color: '#165b84' },
+      { id: '9A', nombre: '9no EGB "A"', nivel: 'Básica Superior', color: '#047857' },
+      { id: '9B', nombre: '9no EGB "B"', nivel: 'Básica Superior', color: '#0f766e' },
+      { id: '10A', nombre: '10mo EGB "A"', nivel: 'Básica Superior', color: '#6d28d9' },
+      { id: '10B', nombre: '10mo EGB "B"', nivel: 'Básica Superior', color: '#7e22ce' },
+      { id: '1BGU', nombre: '1ro BGU', nivel: 'Bachillerato', color: '#b45309' },
+      { id: '2BGU', nombre: '2do BGU', nivel: 'Bachillerato', color: '#c2410c' },
+      { id: '3BGU', nombre: '3ro BGU', nivel: 'Bachillerato', color: '#b91c1c' }
+    ];
+    const DOCENTES = [
+      'Lic. María López', 'Ing. Carlos Vera', 'MSc. Elena Mendoza', 'Lic. Jorge Zambrano',
+      'Lic. Patricia Castro', 'Prof. Luis Delgado', 'Lic. Sandra Quiroz', 'Ing. Andrés Cedeño',
+      'Lic. Rosa Moreira', 'MSc. Diego Cevallos', 'Lic. Valeria Saltos', 'Prof. Fernando Pilay'
+    ];
+    const MATERIAS = [
+      'Matemática', 'Lengua y Literatura', 'Inglés', 'Ciencias Naturales',
+      'Estudios Sociales', 'Educación Física', 'ECA', 'Informática', 'Acompañamiento'
+    ];
+    const COLORES = {
+      'Matemática': '#1d4ed8', 'Lengua y Literatura': '#b45309', 'Inglés': '#0891b2',
+      'Ciencias Naturales': '#047857', 'Estudios Sociales': '#7e22ce', 'Educación Física': '#dc2626',
+      'ECA': '#db2777', 'Informática': '#2563eb', 'Acompañamiento': '#475569'
+    };
+
+    let modo = 'cursos';
+    let nombreArchivo = 'Horario.png';
+
+    const horariosCursos = {};
+    CURSOS.forEach((c, ci) => {
+      horariosCursos[c.id] = HORAS.map((_, hi) =>
+        DIAS.map((_, di) => ({
+          materia: MATERIAS[(ci + hi * 2 + di) % MATERIAS.length],
+          docente: DOCENTES[(ci * 3 + hi + di * 2) % DOCENTES.length]
+        }))
+      );
+    });
+
+    function pintarTarjetas() {
+      const filtro = document.getElementById('buscador').value.trim().toLowerCase();
+      const grid = document.getElementById('grid');
+      grid.innerHTML = '';
+
+      if (modo === 'cursos') {
+        CURSOS
+          .filter(c => `${c.nombre} ${c.nivel}`.toLowerCase().includes(filtro))
+          .forEach(c => {
+            const el = document.createElement('button');
+            el.type = 'button';
+            el.className = 'tarjeta';
+            el.style.setProperty('--color', c.color);
+            el.innerHTML = `<strong>${c.nombre}</strong><span>${c.nivel}</span>`;
+            el.onclick = () => verCurso(c);
+            grid.appendChild(el);
+          });
+      } else {
+        DOCENTES
+          .filter(d => d.toLowerCase().includes(filtro))
+          .forEach((docente, idx) => {
+            const el = document.createElement('button');
+            el.type = 'button';
+            el.className = 'tarjeta';
+            el.style.setProperty('--color', idx % 2 === 0 ? '#0b3d5c' : '#047857');
+            el.innerHTML = `<strong>${docente}</strong><span>Ver horario docente</span>`;
+            el.onclick = () => verDocente(docente);
+            grid.appendChild(el);
+          });
+      }
+    }
+
+    function construirTabla(filas) {
+      let html = '<table><thead><tr><th>Hora</th>';
+      DIAS.forEach(d => { html += `<th>${d}</th>`; });
+      html += '</tr></thead><tbody>';
+
+      filas.forEach((fila, hi) => {
+        html += `<tr><td class="hora">${HORAS[hi]}</td>`;
+        fila.forEach(celda => {
+          if (!celda) {
+            html += '<td><span class="libre">—</span></td>';
+          } else {
+            const bg = COLORES[celda.titulo] || '#0b3d5c';
+            html += `<td><div class="bloque" style="background:${bg}">${celda.titulo}<small>${celda.sub}</small></div></td>`;
+          }
+        });
+        html += '</tr>';
+      });
+      return html + '</tbody></table>';
+    }
+
+    function verCurso(curso) {
+      const filas = horariosCursos[curso.id].map(fila =>
+        fila.map(slot => ({ titulo: slot.materia, sub: slot.docente }))
+      );
+      mostrarVista(`${curso.nombre} · ${curso.nivel}`, filas, `Horario_${curso.id}.png`);
+    }
+
+    function verDocente(docente) {
+      const filas = HORAS.map((_, hi) =>
+        DIAS.map((_, di) => {
+          const curso = CURSOS[(hi + di + docente.length) % CURSOS.length];
+          const slot = horariosCursos[curso.id][hi][di];
+          return (hi + di) % 5 === 0 ? null : { titulo: curso.nombre, sub: slot.materia };
+        })
+      );
+      const limpio = docente.replace(/[^a-zA-Z0-9áéíóúÁÉÍÓÚñÑ ]/g, '').replace(/\s+/g, '_');
+      mostrarVista(`${docente} · Horario Docente`, filas, `Horario_${limpio}.png`);
+    }
+
+    function mostrarVista(titulo, filas, archivo) {
+      nombreArchivo = archivo;
+      document.getElementById('titulo-vista').textContent = titulo;
+      document.getElementById('tabla-wrap').innerHTML = construirTabla(filas);
+      document.getElementById('grid').style.display = 'none';
+      document.getElementById('vista').classList.add('visible');
+    }
+
+    function volver() {
+      document.getElementById('vista').classList.remove('visible');
+      document.getElementById('grid').style.display = 'grid';
+    }
+
+    async function descargarPNG() {
+      const vista = document.getElementById('vista');
+      if (typeof html2canvas !== 'function') {
+        window.print();
+        return;
+      }
+      try {
+        const canvas = await html2canvas(vista, { scale: 2, backgroundColor: '#ffffff' });
+        const blob = await new Promise(res => canvas.toBlob(res, 'image/png'));
+        if (!blob) throw new Error('Blob vacío');
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = nombreArchivo;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+      } catch {
+        window.print();
+      }
+    }
+
+    document.getElementById('tab-cursos').onclick = () => {
+      modo = 'cursos';
+      document.getElementById('tab-cursos').classList.add('activa');
+      document.getElementById('tab-docentes').classList.remove('activa');
+      volver();
+      pintarTarjetas();
+    };
+    document.getElementById('tab-docentes').onclick = () => {
+      modo = 'docentes';
+      document.getElementById('tab-docentes').classList.add('activa');
+      document.getElementById('tab-cursos').classList.remove('activa');
+      volver();
+      pintarTarjetas();
+    };
+    document.getElementById('buscador').oninput = pintarTarjetas;
+    document.getElementById('btn-volver').onclick = volver;
+    document.getElementById('btn-imprimir').onclick = () => window.print();
+    document.getElementById('btn-png').onclick = descargarPNG;
+
+    pintarTarjetas();
+  </script>
+</body>
+</html>
